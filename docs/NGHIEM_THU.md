@@ -21,7 +21,7 @@ Ngày 29/10/2026, nhánh `develop`. Bộ test tự động: 237 test (xUnit, tes
 | Hai phiếu không giữ trùng | Đạt | `GiuHangTests.HaiLanDuyetSongSong_KhongGiuTrung`, `CongGhiTonTests.GiuSongSong_KhongGiuTrung` |
 | Mọi chênh lệch có người duyệt | Đạt | `DieuChinhTonTests` (6 loại chênh lệch kiểm kê, 3 cách xử lý chênh lệch chuyển kho; bắt buộc loại, kết luận, người duyệt; chỉ quản lý kho) |
 | 10 thùng xuất 5 chai còn 235 chai | Đạt | `QuyDoiXuatChuyenTests.XuatNamHopTuLoMuoiThung_Con235_BaoCaoHienThungLe`, `QuyDoiPhieuNhapTests.QuetMaThung_MuoiThung_GhiTon240Hop`, `QuyDoiKiemKeTests.DemChinThungMuoiChinHop_KhopSoSach235` |
-| G3 không bỏ sót mặt hàng dưới điểm đặt hàng | Đạt | `DeXuatNhapBoSungTests` (các ca tính tay, đúng bằng điểm đặt hàng vẫn đề xuất), `DeXuatTests.TinhTheoKho_KhopTinhTay`, `LichSuXuatTests` (đủ 3 mặt hàng dưới điểm đặt của dữ liệu thử). DB dev: đề xuất giấy 44 ram, sữa 227 hộp ở K01 |
+| G3 không bỏ sót mặt hàng dưới điểm đặt hàng | Đạt | `DeXuatNhapBoSungTests` (các ca tính tay, đúng bằng điểm đặt hàng vẫn đề xuất), `DeXuatTests.TinhTheoKho_KhopTinhTay`, `LichSuXuatTests` (đủ 3 mặt hàng dưới điểm đặt của dữ liệu thử). DB dev sau `--seed` đầy đủ: đề xuất giấy 36 ram ở K01 (sữa, mì đã được hóa đơn mẫu và dữ liệu demo bù trên điểm đặt hàng) |
 
 ## Nhân viên bán hàng
 

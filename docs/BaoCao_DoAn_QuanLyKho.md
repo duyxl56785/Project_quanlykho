@@ -10,7 +10,7 @@ Tên đề tài: Xây dựng ứng dụng web quản lý kho tổng (nhiều kho
 
 Nhóm sinh viên: Lê Đức Anh (BIT240021), Nguyễn Văn Duy (BIT240081), Phạm Thế Cường (BIT240049)
 
-Hà Nội, tháng 11 - 2026
+Hà Nội, tháng 12 - 2026
 
 # MỤC LỤC
 
@@ -218,7 +218,7 @@ Bảng 1.4. Hai bài toán gợi ý
 | Bài toán (người dùng) | Đầu vào | Ràng buộc cứng | Mục tiêu | Đầu ra |
 | --- | --- | --- | --- | --- |
 | G1. Lấy hàng từ lô, kệ nào(thủ kho) | Kho xuất, biến thể v, số lượng q, tồn a(l, p) theo lô và kệ của kho đó, hạn dùng của lô | Tổng số lấy x(l, p) bằng q; x(l, p) không vượt a(l, p); chỉ lấy lô đúng chất lượng và chưa hết hạn; vị trí thuộc khu lưu trữ và không bị khoá kiểm kê | Theo thứ tự ưu tiên: hàng có hạn dùng thì hết hạn trước (FEFO), hàng còn lại thì nhập trước (FIFO); ít kệ phải ghé, ưu tiên kệ lấy đủ một lần; sắp thứ tự ghé theo khu, dãy, kệ | Danh sách (lô, kệ, số lượng, thứ tự) kèm lý do |
-| G3. Nhập bổ sung mặt hàng nào, bao nhiêu(quản lý kho) | A, m, d của từng kho (d tính từ các phiếu xuất đã hoàn tất của kho đó), L, số lượng trên phiếu nhập chưa hoàn tất | Chỉ đề xuất khi d > 0 và có ít nhất 14 ngày lịch sử xuất; số lượng đề xuất là số nguyên dương | Không để tồn khả dụng xuống dưới m trong thời gian chờ hàng nhưng không nhập thừa: đề xuất khi A không lớn hơn d × L + m, với số lượng d × (L + 30) − A − số đang chờ nhập, làm tròn lên | Danh sách (kho, biến thể) cần nhập kèm số lượng và lý do |
+| G3. Nhập bổ sung mặt hàng nào, bao nhiêu(quản lý kho) | A, m, d của từng kho (d tính từ các phiếu xuất đã hoàn tất của kho đó), L, phần chưa nhận của các đơn mua chưa hoàn thành (kể cả đơn nháp) | Chỉ đề xuất khi d > 0 và có ít nhất 14 ngày lịch sử xuất; số lượng đề xuất là số nguyên dương | Không để tồn khả dụng xuống dưới m trong thời gian chờ hàng nhưng không nhập thừa: đề xuất khi A không lớn hơn d × L + m, với số lượng d × (L + 30) − A − số đang chờ nhập, làm tròn lên | Danh sách (kho, biến thể) cần nhập kèm số lượng và lý do |
 
 Trong G3, hằng số 30 là số ngày muốn đủ hàng và có thể đổi; khi nhu cầu bằng 0 hoặc lịch sử xuất quá ít, hệ thống không đề xuất.
 
@@ -291,7 +291,7 @@ Bảng 1.9. Việc chi tiết Sprint 1 đến 3
 | Mã việc | Việc | Người làm | Giờ | Phụ thuộc | Hoàn thành khi |
 | --- | --- | --- | --- | --- | --- |
 | S1-01 | Chốt backlog và tiêu chí chấp nhận cho FR01 đến FR12 | TV1 | 6 | — | Mỗi FR có tiêu chí Given–When–Then, cả nhóm duyệt |
-| S1-02 | Kiến trúc ASP.NET Core MVC (Controller, Service, Repository) chia theo mảng chức năng, mỗi mảng có Controller, Service, View riêng; cổng ghi tồn duy nhất; quy ước Git | TV3 | 8 | — | Có sơ đồ kiến trúc, repo GitHub với nhánh main và develop |
+| S1-02 | Kiến trúc ASP.NET Core MVC (Controller, Service; DbContext của Entity Framework Core làm tầng truy cập dữ liệu, không tách Repository) chia theo mảng chức năng, mỗi mảng có Controller, Service, View riêng; cổng ghi tồn duy nhất; quy ước Git | TV3 | 8 | — | Có sơ đồ kiến trúc, repo GitHub với nhánh main và develop |
 | S1-03 | Thiết kế luồng phân quyền theo vai và theo kho; quy tắc transaction và mã chống ghi lặp của cổng ghi tồn; chốt interface dùng giữa các mảng (cổng ghi tồn, yêu cầu điều chỉnh tồn, dịch vụ sức chứa, gợi ý lấy hàng G1, dịch vụ quy đổi đơn vị) để làm song song bằng bản giả | TV3 | 8 | S1-02 | Có tài liệu quy tắc và interface, cả nhóm duyệt |
 | S1-04 | Duyệt ERD, wireframe và khung dự án; lập backlog Sprint 2 | TV1 | 4 | S1-05, S1-07, S1-08, S1-09 | Backlog Sprint 2 có mã việc và giờ ước lượng trên GitHub Projects |
 | S1-05 | Hoàn thiện ERD phần danh mục, hóa đơn nhập, vị trí, tồn kho, đơn vị quy đổi (Hình 2.11) và từ điển dữ liệu (Bảng 2.34) | TV2 | 14 | S1-01 | Nhóm duyệt ERD và từ điển dữ liệu, không còn vi phạm 3NF |
@@ -925,12 +925,12 @@ Bảng 2.32. Bảng dữ liệu chính cho nhập kho và xếp hàng
 
 | STT | Bảng dữ liệu | Khóa chính | Trường chính | Liên kết |
 | --- | --- | --- | --- | --- |
-| 1 | ViTri | MaViTri | MaCha, Cap (1 đến 7), Ten, LoaiKhu, DieuKienBaoQuan, Dai, Rong, Cao, TaiTrongToiDa, DangKhoa | Tự tham chiếu MaCha |
-| 2 | BienThe | MaBienThe | MaSanPham, ThuocTinh, DaiDongGoi, RongDongGoi, CaoDongGoi, KhoiLuong, TheoDoiHanDung | SanPham |
+| 1 | ViTri | MaViTri | MaCha, MaKho, Cap (1 đến 7), Ten, ThuTu, LoaiKhu, DieuKienBaoQuan, Dai, Rong, Cao, TaiTrongToiDa, DangKhoa, MaPhieuKiemKe; cấp kho thêm DiaChi, HeSoLapDay | Tự tham chiếu MaCha |
+| 2 | BienThe | MaBienThe | MaSanPham, ThuocTinh, DaiDongGoi, RongDongGoi, CaoDongGoi, KhoiLuong, MaVach (cờ TheoDoiHanDung và DieuKienBaoQuan đặt ở SanPham) | SanPham |
 | 3 | DonMua | MaDonMua | MaNhaCungCap, MaKho, NguoiTao, NgayTao, TrangThai | NhaCungCap, ViTri (cấp kho), NguoiDung |
 | 4 | ChiTietDonMua | MaDonMua, MaBienThe | TenDonVi, HeSo, SoLuongDat, DonGia | DonMua, BienThe |
-| 5 | PhieuNhap | MaPhieuNhap | MaDonMua (có thể rỗng), MaKho, NguoiLap, NguoiXacNhan, NgayNhap, TrangThai, TongTien (tính) | DonMua, ViTri (cấp kho), NguoiDung |
-| 6 | ChiTietPhieuNhap | MaPhieuNhap, STT | MaLo, TenDonVi, HeSo, SoLuongGoc, SoLuongThucNhan, DonGia, ThanhTien (cột tính), ChatLuong | PhieuNhap, Lo |
+| 5 | PhieuNhap | MaPhieuNhap | LoaiPhieu, MaDonMua (có thể rỗng), MaKho, NguoiLap, NguoiXacNhan, NgayNhap, TrangThai, TongTien (tính) | DonMua, ViTri (cấp kho), NguoiDung |
+| 6 | ChiTietPhieuNhap | MaPhieuNhap, STT | MaLo, TenDonVi, HeSo, SoLuongGoc, SoLuongThucNhan, DonGia, ThanhTien (cột tính), ChatLuong, MaViTri (ô khu tiếp nhận hoặc cách ly) | PhieuNhap, Lo, ViTri |
 | 7 | Lo | MaLo | MaBienThe, HanDung, NgayNhap | BienThe |
 | 8 | TonKho | MaLo, MaViTri | SoLuong, SoLuongDaGiu | Lo, ViTri |
 | 9 | SoBienDong | MaBienDong | MaLo, MaViTri, SoLuongThayDoi, LoaiChungTu, MaChungTu, MaKhoaChongLap, ThoiDiem, NguoiThucHien | Lo, ViTri, NguoiDung |
@@ -985,8 +985,8 @@ Bảng 2.35. Màn hình và API cho hai phần làm đầu tiên
 | 1 | 1 | Danh sách, lập đơn mua: nhà cung cấp, dòng hàng, số lượng, đơn giá | GET, POST /api/don-mua; GET /api/don-mua/{ma} | DonMua, ChiTietDonMua | FR01, UC01 | S2-04, Lê Đức Anh |
 | 2 | 1 | Lập hóa đơn nhập: thủ kho nhập nhận hàng, đếm, lô, hạn dùng, chất lượng; đơn giá, thành tiền, tổng tiền chỉ hiện cho quản lý kho, quản trị viên (API không trả giá cho thủ kho) | POST /api/phieu-nhap; POST /api/phieu-nhap/{ma}/dong | PhieuNhap, ChiTietPhieuNhap, Lo | FR01, UC02 | S2-05, Nguyễn Văn Duy |
 | 3 | 1 | Xác nhận hoàn tất hóa đơn nhập (quản lý kho) | POST /api/phieu-nhap/{ma}/xac-nhan | PhieuNhap, TonKho, SoBienDong | FR01, UC04 | S2-06, Nguyễn Văn Duy; cổng ghi tồn S2-02, Phạm Thế Cường |
-| 4 | 1 | Danh sách hóa đơn nhập: lọc theo ngày, trạng thái, xem tổng tiền | GET /api/phieu-nhap | PhieuNhap, ChiTietPhieuNhap | FR01, UC04 | S2-06, Nguyễn Văn Duy |
-| 5 | 2 | Khai báo kích thước, khối lượng biến thể | PUT /api/bien-the/{ma} | BienThe | FR10, UC24 | S2-03, Lê Đức Anh |
+| 4 | 1 | Danh sách hóa đơn nhập: lọc theo ngày, trạng thái, xem tổng tiền | Trang /PhieuNhap (lọc, phân trang trong CSDL); GET /api/phieu-nhap/{ma} | PhieuNhap, ChiTietPhieuNhap | FR01, UC04 | S2-06, Nguyễn Văn Duy |
+| 5 | 2 | Khai báo kích thước, khối lượng biến thể | Trang /DanhMuc/SanPham/BienThe/{ma} (GET, POST; không làm API riêng) | BienThe | FR10, UC24 | S2-03, Lê Đức Anh |
 | 6 | 2 | Quản lý vị trí dạng cây 7 cấp; kích thước, tải trọng ô | GET /api/vi-tri/cay; POST /api/vi-tri; PUT /api/vi-tri/{ma} | ViTri | FR11, UC26 | S3-01, Lê Đức Anh |
 | 7 | 2 | Xếp hàng: chọn lô ở khu tiếp nhận, xem ô phù hợp và chỗ còn lại | GET /api/vi-tri/o-phu-hop?maLo=&soLuong= | ViTri, TonKho, Lo, BienThe | FR12, UC03 | API ô phù hợp: S3-02, Nguyễn Văn Duy; màn hình: S3-04, Phạm Thế Cường |
 | 8 | 2 | Xác nhận xếp vào ô; hiện lý do và số tối đa khi bị chặn | POST /api/xep-hang (maLo, maViTri, soLuong) | TonKho, SoBienDong | FR12, UC03 | S3-04, Phạm Thế Cường |
@@ -1077,7 +1077,7 @@ G1 chỉ chọn lô đạt chất lượng, chưa hết hạn, nằm ở khu lư
 
 ### 3.2.6. Đề xuất nhập bổ sung G3
 
-Màn hình Đề xuất nhập bổ sung (Hình 3.9) tính riêng cho từng kho. Với mỗi biến thể có ít nhất 14 ngày lịch sử xuất và nhu cầu d > 0, hệ thống đề xuất nhập khi A ≤ d × L + m, với số lượng ceil(d × (L + 30) − A − số đang chờ nhập). Trên dữ liệu thử, giấy A4 ở K01 có tồn khả dụng A = 7 ram, nhu cầu d = 109 / 90 ≈ 1,21 ram mỗi ngày, thời gian chờ hàng L = 5 ngày, tồn tối thiểu m = 10 ram. Điểm đặt hàng là 1,21 × 5 + 10 ≈ 16,1 ram, lớn hơn A nên hệ thống đề xuất nhập ceil(1,21 × 35 − 7 − 0) = 36 ram. Quản lý kho chọn nhà cung cấp để tạo đơn mua nháp, hoặc bỏ qua kèm lý do; G3 không tự tạo hay tự duyệt đơn (FR21).
+Màn hình Đề xuất nhập bổ sung (Hình 3.9) tính riêng cho từng kho. Với mỗi biến thể có ít nhất 14 ngày lịch sử xuất và nhu cầu d > 0, hệ thống đề xuất nhập khi A ≤ d × L + m, với số lượng ceil(d × (L + 30) − A − số đang chờ nhập), trong đó số đang chờ nhập là phần chưa nhận của các đơn mua chưa hoàn thành, kể cả đơn nháp. Trên dữ liệu thử, giấy A4 ở K01 có tồn khả dụng A = 7 ram, nhu cầu d = 109 / 90 ≈ 1,21 ram mỗi ngày, thời gian chờ hàng L = 5 ngày, tồn tối thiểu m = 10 ram. Điểm đặt hàng là 1,21 × 5 + 10 ≈ 16,1 ram, lớn hơn A nên hệ thống đề xuất nhập ceil(1,21 × 35 − 7 − 0) = 36 ram. Quản lý kho chọn nhà cung cấp để tạo đơn mua nháp, hoặc bỏ qua kèm lý do; G3 không tự tạo hay tự duyệt đơn (FR21).
 
 ![hinh-3-09.png](images/hinh-3-09.png)
 
