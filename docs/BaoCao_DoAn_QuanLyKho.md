@@ -6,9 +6,11 @@ TRƯỜNG ĐẠI HỌC CMC
 
 ĐỒ ÁN CHUYÊN NGÀNH
 
-Tên đề tài: Xây dựng ứng dụng web quản lý kho tổng (nhiều kho) tích hợp gợi ý bằng AI
+Tên đề tài: Xây dựng website quản lý kho tổng (nhiều kho) tích hợp gợi ý bằng AI
 
 Nhóm sinh viên: Lê Đức Anh (BIT240021), Nguyễn Văn Duy (BIT240081), Phạm Thế Cường (BIT240049)
+
+Giảng viên hướng dẫn: Ngô Việt Anh
 
 Hà Nội, tháng 12 - 2026
 
@@ -47,7 +49,6 @@ Hà Nội, tháng 12 - 2026
     - 3.3. Kiểm thử
     - 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.6
     - 3.5. Thời gian tải trang
-    - 3.6. Quy mô mã nguồn
 - CHƯƠNG 4. KẾT LUẬN
     - 4.1 Những kết quả đã thực hiện
     - 4.2 Hướng phát triển tiếp theo
@@ -60,19 +61,19 @@ Hà Nội, tháng 12 - 2026
 
 Nhiều doanh nghiệp vừa và nhỏ ở Việt Nam có từ hai kho trở lên nhưng vẫn quản lý tồn bằng sổ tay, file Excel riêng của từng kho và tin nhắn giữa thủ kho, quản lý kho và nhân viên bán hàng. Cách làm này dẫn tới ba lỗi lặp lại: số tồn trên sổ lệch với hàng thật trên kệ, hai đơn cùng hứa một số hàng, và hàng sắp hết hạn bị bỏ quên ở góc kho. Các nghiên cứu về độ chính xác của số liệu tồn kho (DeHoratius và Raman, 2008) cho thấy sai lệch tồn là phổ biến và làm mất doanh thu ngay cả ở các chuỗi bán lẻ lớn. Phần mềm kho thương mại thường đắt, nặng và gắn với bán hàng, kế toán, trong khi doanh nghiệp chỉ cần một công cụ gọn để nhập, xuất, kiểm kê và chuyển hàng giữa các kho.
 
-Từ đó nhóm chọn đề tài xây dựng ứng dụng web quản lý kho tổng, quản lý tập trung nhiều kho của cùng một doanh nghiệp, có hai gợi ý bằng AI hỗ trợ người dùng ở hai điểm hay sai nhất: lấy lô nào, ở kệ nào khi xuất (G1) và khi nào cần nhập bổ sung, nhập bao nhiêu (G3).
+Vì vậy nhóm chọn đề tài xây dựng website quản lý kho tổng, quản lý tập trung nhiều kho của cùng một doanh nghiệp, có hai gợi ý bằng AI hỗ trợ người dùng ở hai điểm hay sai nhất: lấy lô nào, ở kệ nào khi xuất (G1) và khi nào cần nhập bổ sung, nhập bao nhiêu (G3).
 
 ## Mục tiêu
 
-- Một hệ thống ghi tồn đúng: tồn theo kho, lô và vị trí; mọi thay đổi tồn đi qua một cổng duy nhất, trong một transaction, không tồn âm, bấm lặp không ghi hai lần.
-- Đủ các nghiệp vụ kho chính: hóa đơn nhập từ đơn mua, xếp hàng vào vị trí có kiểm tra sức chứa, đơn đặt hàng và giữ hàng, lệnh xuất có quét mã và kiểm tra chéo, chuyển kho hai bước, kiểm kê theo vị trí.
-- Phân quyền theo vai (quản trị viên, quản lý kho, thủ kho, nhân viên bán hàng) và theo kho được giao, kiểm tra ở máy chủ.
-- Hai gợi ý AI chỉ gợi ý, không tự ghi tồn: G1 gợi ý lấy hàng theo hạn dùng và số kệ phải ghé; G3 đề xuất nhập bổ sung theo tồn khả dụng và nhu cầu của từng kho.
-- Giao diện tiếng Việt, dùng được trên máy tính bảng và điện thoại, trang tải dưới 3 giây.
+Mục tiêu đầu tiên là số tồn phải đúng. Tồn được theo dõi theo kho, lô và vị trí; mọi thay đổi tồn đi qua một cổng duy nhất trong một transaction, không để tồn âm và bấm lặp không bị ghi hai lần.
+
+Hệ thống cần làm được các nghiệp vụ kho chính: lập hóa đơn nhập từ đơn mua, xếp hàng vào vị trí có kiểm tra sức chứa, đơn đặt hàng và giữ hàng, lệnh xuất có quét mã và kiểm tra chéo, chuyển kho hai bước và kiểm kê theo vị trí. Quyền được chia theo vai (quản trị viên, quản lý kho, thủ kho, nhân viên bán hàng) và theo kho được giao, kiểm tra ở máy chủ.
+
+Hai gợi ý AI chỉ đưa ra đề xuất, không tự ghi tồn: G1 gợi ý lấy hàng theo hạn dùng và số kệ phải ghé, G3 đề xuất nhập bổ sung theo tồn khả dụng và nhu cầu của từng kho. Giao diện bằng tiếng Việt, dùng được trên máy tính bảng và điện thoại, mỗi trang tải dưới 3 giây.
 
 ## Đối tượng và phạm vi
 
-Đối tượng là hoạt động kho của một doanh nghiệp có nhiều kho, với bốn vai người dùng nêu trên. Phạm vi gồm nhập kho, xuất kho, kiểm kê, chuyển kho, danh mục hàng hóa có biến thể và đơn vị quy đổi một tầng, vị trí 7 cấp, cảnh báo, báo cáo tồn, nhật ký thao tác và nhập Excel. Không làm bán hàng, thanh toán, kế toán, website; các phần đã phân tích nhưng hoãn được ghi ở mục 1.2.5, mục 4.2 và Phụ lục A. Dữ liệu thử gồm 2 kho, 50 biến thể hàng và 3 tháng lịch sử xuất.
+Đối tượng là hoạt động kho của một doanh nghiệp có nhiều kho, với bốn vai người dùng nêu trên. Phạm vi gồm nhập kho, xuất kho, kiểm kê, chuyển kho, danh mục hàng hóa có biến thể và đơn vị quy đổi một tầng, vị trí 7 cấp, cảnh báo, báo cáo tồn, nhật ký thao tác và nhập Excel. Không làm bán hàng, thanh toán, kế toán hay website bán hàng; các phần đã phân tích nhưng hoãn được ghi ở mục 1.2.5, mục 4.2 và Phụ lục A. Dữ liệu thử gồm 2 kho, 50 biến thể hàng và 3 tháng lịch sử xuất.
 
 ## Phương pháp thực hiện
 
@@ -80,12 +81,7 @@ Nhóm khảo sát người dùng theo từng vai (mục 2.14), phân loại yêu
 
 ## Bố cục báo cáo
 
-Ngoài phần mở đầu, kết luận, tài liệu tham khảo và phụ lục, báo cáo gồm bốn chương:
-
-- Chương 1. Giới thiệu bài toán: hiện trạng, các vai người dùng, bài toán đề xuất, hai gợi ý AI, phạm vi, tiêu chí đánh giá và kế hoạch thực hiện.
-- Chương 2. Giải pháp thực hiện: chức năng từng phân hệ, khảo sát người dùng, phân loại yêu cầu và thiết kế hệ thống (kiến trúc, cơ sở dữ liệu, API, giao diện).
-- Chương 3. Kết quả thực nghiệm: môi trường, các màn hình đã cài đặt, kiểm thử, nghiệm thu theo Bảng 1.6 và đo thời gian tải.
-- Chương 4. Kết luận: kết quả đạt được và hướng phát triển.
+Ngoài phần mở đầu, kết luận, tài liệu tham khảo và phụ lục, báo cáo gồm bốn chương. Chương 1 giới thiệu bài toán: hiện trạng, các vai người dùng, bài toán đề xuất, hai gợi ý AI, phạm vi, tiêu chí đánh giá và kế hoạch thực hiện. Chương 2 trình bày chức năng từng phân hệ, kết quả khảo sát người dùng, phân loại yêu cầu và thiết kế hệ thống. Chương 3 trình bày kết quả cài đặt, kiểm thử, nghiệm thu theo Bảng 1.6 và đo thời gian tải trang. Chương 4 là kết luận và hướng phát triển.
 
 # CHƯƠNG 1. GIỚI THIỆU BÀI TOÁN
 
@@ -95,7 +91,7 @@ Một hệ thống kho không phục vụ một người mà phục vụ cả m�
 
 ### 1.1.1. Bối cảnh vận hành
 
-Đề tài xây dựng phần mềm quản lý kho theo hướng kho tổng: một hệ thống chung quản lý tập trung nhiều kho (từ hai kho trở lên; đồ án thử nghiệm với hai kho) của cùng một doanh nghiệp, nhận và lưu trữ mọi loại sản phẩm doanh nghiệp cần nhập từ nhà cung cấp, rồi xuất đi cho các nơi nhận như cửa hàng, đại lý hoặc khách hàng. Danh mục sản phẩm dùng chung cho mọi kho; mỗi kho có vị trí và tồn riêng và có thể chuyên theo loại hàng (ví dụ kho hàng hóa, kho nguyên vật liệu, kho thành phẩm); quản lý xem được tồn của từng kho và tồn tổng hợp. Phần mềm chỉ làm quản lý kho, gồm ba phân hệ nhập kho, xuất kho và kiểm tra hàng hoá, cùng việc chuyển hàng giữa các kho (dựng trên nhập và xuất); không gồm bán hàng, thanh toán hay website. Vì kho chứa nhiều ngành hàng nên mỗi ngành có đặc điểm riêng: quần áo có size và màu, điện thoại có dung lượng và màu, thực phẩm có quy cách và hạn dùng, văn phòng phẩm gần như không có thuộc tính. Hàng được quản lý theo ba tầng: sản phẩm, biến thể (một tổ hợp thuộc tính cụ thể) và lô (một lần nhập, có nhà cung cấp, giá nhập, mức chất lượng và hạn dùng nếu có). Trong mỗi kho, hàng nằm ở các khu khác nhau: khu tiếp nhận cho hàng mới về chưa kiểm, khu lưu trữ trên kệ cho hàng xuất được, khu cách ly cho hàng lỗi và khu xuất cho hàng chuẩn bị giao.
+Đề tài xây dựng phần mềm quản lý kho theo hướng kho tổng: một hệ thống chung quản lý tập trung nhiều kho (từ hai kho trở lên; đồ án thử nghiệm với hai kho) của cùng một doanh nghiệp, nhận và lưu trữ mọi loại sản phẩm doanh nghiệp cần nhập từ nhà cung cấp, rồi xuất đi cho các nơi nhận như cửa hàng, đại lý hoặc khách hàng. Danh mục sản phẩm dùng chung cho mọi kho; mỗi kho có vị trí và tồn riêng và có thể chuyên theo loại hàng (ví dụ kho hàng hóa, kho nguyên vật liệu, kho thành phẩm); quản lý xem được tồn của từng kho và tồn tổng hợp. Phần mềm chỉ làm quản lý kho, gồm ba phân hệ nhập kho, xuất kho và kiểm tra hàng hoá, cùng việc chuyển hàng giữa các kho (dựng trên nhập và xuất); không gồm bán hàng, thanh toán hay website bán hàng. Vì kho chứa nhiều ngành hàng nên mỗi ngành có đặc điểm riêng: quần áo có size và màu, điện thoại có dung lượng và màu, thực phẩm có quy cách và hạn dùng, văn phòng phẩm gần như không có thuộc tính. Hàng được quản lý theo ba tầng: sản phẩm, biến thể (một tổ hợp thuộc tính cụ thể) và lô (một lần nhập, có nhà cung cấp, giá nhập, mức chất lượng và hạn dùng nếu có). Trong mỗi kho, hàng nằm ở các khu khác nhau: khu tiếp nhận cho hàng mới về chưa kiểm, khu lưu trữ trên kệ cho hàng xuất được, khu cách ly cho hàng lỗi và khu xuất cho hàng chuẩn bị giao.
 
 ### 1.1.2. Thủ kho: người trực tiếp chạm vào hàng
 
@@ -993,7 +989,7 @@ Bảng 2.35. Màn hình và API cho hai phần làm đầu tiên
 
 # CHƯƠNG 3. KẾT QUẢ THỰC NGHIỆM
 
-Chương này trình bày môi trường cài đặt, các màn hình chính của hệ thống đã làm theo thiết kế ở Chương 2, kết quả kiểm thử tự động, kết quả nghiệm thu theo tiêu chí ở Bảng 1.6 và kết quả đo thời gian tải trang. Mọi hình trong chương được chụp từ bản chạy thật trên dữ liệu thử đã nạp bằng lệnh `dotnet run --project quanlykho -- --seed`.
+Chương này trình bày môi trường cài đặt, các màn hình chính của hệ thống đã làm theo thiết kế ở Chương 2, kết quả kiểm thử tự động, kết quả nghiệm thu theo tiêu chí ở Bảng 1.6 và kết quả đo thời gian tải trang. Mọi hình trong chương được chụp từ bản chạy thật trên dữ liệu thử của nhóm.
 
 ## 3.1. Môi trường và công nghệ
 
@@ -1011,7 +1007,7 @@ Bảng 3.1. Công nghệ sử dụng
 | Tích hợp liên tục | GitHub Actions | Build và chạy toàn bộ test khi đẩy nhánh develop, main và khi có pull request |
 | Quản lý mã nguồn | Git, GitHub (nhánh main, develop, feature) | Mỗi việc một nhánh feature, gộp vào develop, bản ổn định ở main |
 
-Môi trường chạy thử: máy Windows 11, Docker Desktop, .NET SDK 10. Dữ liệu thử gồm 2 kho K01 (Hà Nội) và K02, mỗi kho 19 ô (có khu tiếp nhận, khu lưu trữ, khu cách ly, khu xuất), 4 nhóm hàng, 50 biến thể, 3 nhà cung cấp, 2 nơi nhận, 7 tài khoản đủ bốn vai. Lệnh `--seed` nạp thêm 3 tháng lịch sử xuất bán (182 phiếu xuất) để G3 có số liệu nhu cầu, và dữ liệu demo: hàng đóng theo thùng, lô sắp hết hạn và đã hết hạn, hàng ở khu cách ly, đơn mua, đơn đặt hàng chờ duyệt, phiếu chuyển kho chờ nhận.
+Môi trường chạy thử: máy Windows 11, Docker Desktop, .NET SDK 10. Dữ liệu thử gồm 2 kho K01 (Hà Nội) và K02, mỗi kho 19 ô (có khu tiếp nhận, khu lưu trữ, khu cách ly, khu xuất), 4 nhóm hàng, 50 biến thể, 3 nhà cung cấp, 2 nơi nhận, 7 tài khoản đủ bốn vai. Dữ liệu thử còn có 3 tháng lịch sử xuất bán (182 phiếu xuất) để G3 có số liệu nhu cầu, và dữ liệu demo: hàng đóng theo thùng, lô sắp hết hạn và đã hết hạn, hàng ở khu cách ly, đơn mua, đơn đặt hàng chờ duyệt, phiếu chuyển kho chờ nhận.
 
 ## 3.2. Kết quả cài đặt các chức năng
 
@@ -1073,7 +1069,7 @@ Quản lý kho lập lệnh xuất từ đơn đã duyệt và giao cho một th
 
 Hình 3.8. Lệnh xuất với gợi ý lấy hàng theo thứ tự ghé (thủ kho, máy tính bảng)
 
-G1 chỉ chọn lô đạt chất lượng, chưa hết hạn, nằm ở khu lưu trữ và không bị khóa kiểm kê; tổng lấy đúng bằng số cần và không vượt tồn khả dụng của từng (lô, ô). Thứ tự ưu tiên là hết hạn trước xuất trước (FEFO) với hàng có hạn dùng, nhập trước xuất trước (FIFO) với hàng không có hạn dùng, rồi ít kệ phải ghé; các ô được sắp theo mã vị trí để đi một lượt. Mỗi lần gợi ý được lưu lại cùng kết quả người dùng có làm theo hay không, để thống kê tỷ lệ chấp nhận ở báo cáo `/BaoCao/GoiY`.
+G1 chỉ chọn lô đạt chất lượng, chưa hết hạn, nằm ở khu lưu trữ và không bị khóa kiểm kê; tổng lấy đúng bằng số cần và không vượt tồn khả dụng của từng (lô, ô). Thứ tự ưu tiên là hết hạn trước xuất trước (FEFO) với hàng có hạn dùng, nhập trước xuất trước (FIFO) với hàng không có hạn dùng, rồi ít kệ phải ghé; các ô được sắp theo mã vị trí để đi một lượt. Mỗi lần gợi ý được lưu lại cùng kết quả người dùng có làm theo hay không, để thống kê tỷ lệ chấp nhận ở báo cáo /BaoCao/GoiY.
 
 ### 3.2.6. Đề xuất nhập bổ sung G3
 
@@ -1115,18 +1111,16 @@ Bảng 3.2. Mức hoàn thành các yêu cầu ở mục 2.15
 
 | Nhóm yêu cầu | Đã làm | Chưa làm |
 | --- | --- | --- |
-| Must (FR01 đến FR12, NFR01 đến NFR06) | Tất cả | — |
-| Should (FR13, FR14, FR16, FR17, FR18, FR20, FR21, FR28, NFR07) | Tất cả | — |
-| Could (FR19, NFR08, NFR09) | — | Bàn làm việc (FR19), xuất Excel báo cáo tồn (NFR08), sao lưu hằng ngày (NFR09) |
-| Won’t | Quét mã bằng camera điện thoại (FR26), làm thêm vì chỉ cần thư viện đọc mã phía trình duyệt | Các mục còn lại, xem mục 4.2 |
+| Must (FR01 đến FR12, NFR01 đến NFR06) | Tất cả | Không |
+| Should (FR13, FR14, FR16, FR17, FR18, FR20, FR21, FR28, NFR07) | Tất cả | Không |
+| Could (FR19, NFR08, NFR09) | Không | Bàn làm việc (FR19), xuất Excel báo cáo tồn (NFR08), sao lưu hằng ngày (NFR09) |
+| Won’t | Quét mã bằng camera điện thoại (FR26) | Các mục còn lại, xem mục 4.2 |
 
 ## 3.3. Kiểm thử
 
-Mỗi quy tắc ở Bảng 1.5 và mỗi tiêu chí ở Bảng 1.6 có ít nhất một test tự động. Bộ test gồm 239 test xUnit, chia ba loại:
+Mỗi quy tắc ở Bảng 1.5 và mỗi tiêu chí ở Bảng 1.6 có ít nhất một test tự động. Bộ test gồm 239 test xUnit. Test đơn vị kiểm tra phần tính toán thuần: sức chứa ô (vừa kích thước có xoay, xếp lưới, hệ số lấp đầy, tải trọng), gợi ý G1, công thức G3 và quy đổi đơn vị.
 
-- Test đơn vị cho phần tính toán thuần: kiểm tra sức chứa ô (vừa kích thước có xoay, xếp lưới, hệ số lấp đầy, tải trọng), gợi ý G1, công thức G3, quy đổi đơn vị.
-- Test tích hợp chạy trên PostgreSQL thật: mỗi lớp test tạo một database riêng đã migrate trên container của Testcontainers, nên ràng buộc CHECK, trigger, khóa dòng và transaction được kiểm tra đúng như khi chạy thật. Có các ca ghi đồng thời: hai người cùng trừ tồn vượt tổng, hai lần duyệt cùng lúc, bấm lặp cùng khóa chống ghi lặp.
-- Test màn hình và API dựng toàn bộ ứng dụng trong bộ nhớ, đăng nhập theo từng vai, kiểm tra mã HTTP 401, 403, 409, 422 và việc API không trả đơn giá cho thủ kho.
+Test tích hợp chạy trên PostgreSQL thật. Mỗi lớp test tạo một database riêng đã migrate trên container của Testcontainers, nhờ đó ràng buộc CHECK, trigger, khóa dòng và transaction được kiểm tra như khi chạy thật. Nhóm có viết các ca ghi đồng thời như hai người cùng trừ tồn vượt tổng, hai lần duyệt cùng lúc, hay bấm lặp với cùng khóa chống ghi lặp. Test màn hình và API dựng toàn bộ ứng dụng trong bộ nhớ, đăng nhập theo từng vai rồi kiểm tra mã HTTP 401, 403, 409, 422 và việc API không trả đơn giá cho thủ kho.
 
 Toàn bộ 239 test đạt, chạy hết khoảng 6 phút trên máy phát triển. GitHub Actions chạy lại build và toàn bộ test mỗi lần đẩy nhánh develop, main và mỗi pull request; nhánh main chỉ nhận mã đã qua CI.
 
@@ -1175,42 +1169,27 @@ Bảng 3.4. Thời gian tải một số trang (mili giây)
 | Kho và vị trí | 124 | 43 |
 | Nhật ký | 77 | 48 |
 
-Giới hạn: dữ liệu thử nhỏ và đo trên máy phát triển. Báo cáo nhập – xuất – tồn và G3 gom số liệu sau vài truy vấn nên thời gian tăng theo số dòng sổ biến động trong kỳ; khi dữ liệu thật lớn cần đo lại hai trang này trước. Trên máy tính bảng qua Wi-Fi cần cộng thêm độ trễ mạng.
+Kết quả này đo trên dữ liệu thử nhỏ và trên máy phát triển. Báo cáo nhập – xuất – tồn và G3 gom số liệu sau vài truy vấn nên thời gian tăng theo số dòng sổ biến động trong kỳ; khi dữ liệu thật lớn cần đo lại hai trang này trước. Trên máy tính bảng qua Wi-Fi cần cộng thêm độ trễ mạng.
 
-## 3.6. Quy mô mã nguồn
-
-Bảng 3.5. Một số số liệu của mã nguồn
-
-| Chỉ số | Giá trị |
-| --- | --- |
-| Mã C# của ứng dụng (không tính migration) | khoảng 10.500 dòng |
-| Razor view (.cshtml) | 95 tệp |
-| Mã test | khoảng 5.800 dòng, 239 test |
-| Migration EF Core | 27 tệp |
-| Số commit | 146 |
-
-Mã nguồn công khai tại github.com/duyxl56785/Project_quanlykho. Tệp README và docs/HUONG_DAN_DEMO.md hướng dẫn chạy hệ thống và kịch bản trình diễn theo từng vai.
+Mã nguồn của đồ án để công khai tại github.com/duyxl56785/Project_quanlykho, kèm hướng dẫn chạy và kịch bản trình diễn theo từng vai.
 
 # CHƯƠNG 4. KẾT LUẬN
 
 ## 4.1 Những kết quả đã thực hiện
 
-Đồ án đã xây dựng xong ứng dụng web quản lý kho tổng cho nhiều kho của một doanh nghiệp, làm đủ mọi yêu cầu Must và Should ở mục 2.15 trong 8 tuần, và đạt toàn bộ tiêu chí nghiệm thu ở Bảng 1.6 (mục 3.4). Cụ thể:
+Nhóm đã xây dựng xong website quản lý kho tổng cho nhiều kho của một doanh nghiệp, làm đủ các yêu cầu Must và Should ở mục 2.15 và đạt các tiêu chí nghiệm thu ở Bảng 1.6 (mục 3.4).
 
-- Nghiệp vụ kho: đơn mua, hóa đơn nhập qua khu tiếp nhận, xếp hàng vào ô có kiểm tra kích thước, thể tích và tải trọng; đơn đặt hàng có giữ hàng; lệnh xuất có quét mã ô, mã lô và kiểm tra chéo bởi người khác người lấy; chuyển kho hai bước theo dõi hàng đang vận chuyển; chuyển vị trí trong kho; kiểm kê theo vị trí có khóa ô và duyệt từng chênh lệch.
-- Tính đúng của số tồn: một cổng ghi tồn duy nhất cập nhật tồn và sổ biến động trong cùng transaction, khóa dòng khi ghi, khóa chống ghi lặp cho mỗi lần ghi, ràng buộc CSDL chống tồn âm, chứng từ đã hoàn tất chỉ hủy bằng bút toán đảo. Tổng biến động trên thẻ kho luôn bằng tồn của từng kho.
-- Phân quyền theo bốn vai và theo kho được giao, kiểm tra ở máy chủ; tài khoản bị khóa mất quyền ngay; nhật ký thao tác chỉ thêm, được CSDL bảo vệ.
-- Danh mục cấu hình trên giao diện: nhóm hàng, thuộc tính, biến thể sinh từ tổ hợp thuộc tính, hạn dùng, điều kiện bảo quản, đơn vị quy đổi một tầng (nhập theo thùng, xuất theo hộp, hiển thị 235 chai = 9 thùng 19 chai); kho mới và vị trí 7 cấp thêm được mà không sửa mã nguồn.
-- Hai gợi ý AI: G1 gợi ý lấy hàng theo hết hạn trước, nhập trước, ít kệ phải ghé; G3 đề xuất nhập bổ sung theo tồn khả dụng, nhu cầu và thời gian chờ hàng của từng kho. Cả hai chỉ gợi ý, người dùng vẫn thao tác tay được, và có thống kê tỷ lệ chấp nhận.
-- Cảnh báo, báo cáo tồn tổng hợp và chi tiết (theo lô, vị trí, nhập – xuất – tồn, thẻ kho), nhập Excel danh mục và tồn đầu kỳ có báo lỗi từng dòng.
-- Giao diện tiếng Việt dùng được trên máy tính bảng và điện thoại; quét mã bằng máy quét hoặc camera của thiết bị; mọi trang tải dưới 0,2 giây trên dữ liệu thử.
-- Chất lượng mã: 239 test tự động (có test tích hợp trên PostgreSQL thật và các ca ghi đồng thời), CI trên GitHub Actions, quy trình nhánh main, develop, feature.
+Về nghiệp vụ, hệ thống có đơn mua, hóa đơn nhập qua khu tiếp nhận, xếp hàng vào ô có kiểm tra kích thước, thể tích và tải trọng, đơn đặt hàng có giữ hàng, lệnh xuất có quét mã và kiểm tra chéo bởi người khác người lấy, chuyển kho hai bước có theo dõi hàng đang vận chuyển, chuyển vị trí trong kho và kiểm kê theo vị trí có duyệt từng chênh lệch.
 
-Hạn chế: chưa làm bàn làm việc liệt kê việc cần làm (FR19), xuất Excel báo cáo tồn (NFR08) và sao lưu hằng ngày (NFR09), đều ở mức Could. Dữ liệu thử còn nhỏ (2 kho, 50 biến thể), chưa đo hiệu năng ở quy mô khoảng 1.500 mã hàng như Bảng 2.25 và chưa thử với người dùng thật tại kho. G1 chưa tính khoảng cách thật tới cửa xuất vì chưa có sơ đồ mặt bằng kho.
+Số tồn được giữ đúng nhờ một cổng ghi tồn duy nhất: tồn và sổ biến động được cập nhật trong cùng transaction, có khóa dòng, có khóa chống ghi lặp, CSDL chặn tồn âm, và chứng từ đã hoàn tất chỉ hủy được bằng bút toán đảo. Quyền được kiểm tra ở máy chủ theo vai và theo kho; tài khoản bị khóa mất quyền ngay; nhật ký thao tác chỉ thêm, không sửa được.
+
+Danh mục cấu hình được trên giao diện, gồm nhóm hàng, thuộc tính, biến thể, hạn dùng, điều kiện bảo quản và đơn vị quy đổi một tầng (nhập 10 thùng 24 chai, xuất 5 chai thì còn 235 chai, hiển thị 9 thùng 19 chai). Kho mới và vị trí 7 cấp thêm được mà không sửa mã nguồn. Hai gợi ý G1 và G3 chạy được trên dữ liệu thử, người dùng vẫn thao tác tay được và có báo cáo tỷ lệ chấp nhận gợi ý. Hệ thống còn có cảnh báo, các báo cáo tồn, nhập Excel danh mục và tồn đầu kỳ, quét mã bằng máy quét hoặc camera. Toàn bộ 239 test tự động đều đạt và mọi trang tải dưới 0,2 giây trên dữ liệu thử.
+
+Đồ án vẫn còn hạn chế. Nhóm chưa làm bàn làm việc liệt kê việc cần làm (FR19), xuất Excel báo cáo tồn (NFR08) và sao lưu hằng ngày (NFR09), đều ở mức Could. Dữ liệu thử còn nhỏ (2 kho, 50 biến thể), nhóm chưa đo hiệu năng ở quy mô khoảng 1.500 mã hàng như Bảng 2.25 và chưa thử với người dùng thật tại kho. G1 chưa tính khoảng cách thật tới cửa xuất vì chưa có sơ đồ mặt bằng kho.
 
 ## 4.2 Hướng phát triển tiếp theo
 
-Các phần Could chưa làm kịp sẽ làm trước: bàn làm việc liệt kê việc cần làm theo trạng thái cho thủ kho và quản lý kho (FR19, mục 2.6), xuất Excel cho báo cáo tồn và các danh sách (NFR08), sao lưu CSDL hằng ngày và khôi phục bản gần nhất (NFR09).
+Trước hết nhóm sẽ làm các phần Could chưa kịp làm: bàn làm việc liệt kê việc cần làm theo trạng thái cho thủ kho và quản lý kho (FR19, mục 2.6), xuất Excel cho báo cáo tồn và các danh sách (NFR08), sao lưu CSDL hằng ngày và khôi phục bản gần nhất (NFR09).
 
 Đồ án được thu hẹp cho vừa sức nhóm 3 người trong 8 tuần. Các phần dưới đây đã được phân tích nhưng hoãn sang giai đoạn sau; đặc tả được giữ ở các mục đã chỉ ra và ở Phụ lục A: (1) gợi ý xếp hàng vào vị trí (G2, FR24, UC31) và báo cáo phân loại hàng tồn kho theo tần suất xuất đi kèm; (2) gợi ý luân chuyển hàng giữa các kho với chi phí thấp nhất (G4, FR25, UC32) cùng khai báo chi phí vận chuyển giữa các kho; (3) sơ đồ mặt bằng kho và hộp “Chọn trong sơ đồ kho” (FR22, mục 2.12 dòng 2, 4, 6), từ đó G1 mới tính được khoảng cách tới cửa xuất; (4) nhập hàng trả lại do nhân viên bán hàng đề nghị (FR15, UC05); (5) lắp ráp, tháo dỡ và đóng combo (mục 2.3, FR23, UC20); (6) mở rộng dữ liệu thử từ 2 lên 3 kho để kiểm chứng G4. Kết nối phần mềm kế toán và CRM, theo dõi số serial (FR27), đơn vị quy đổi nhiều tầng hoặc hệ số thay đổi theo lô vẫn ở mức Won’t như ban đầu. Riêng quét mã bằng camera điện thoại (FR26), ban đầu xếp Won’t, đã làm được trong đồ án (mục 3.2.3).
 
