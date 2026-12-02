@@ -35,7 +35,7 @@ Hà Nội, tháng 12 - 2026
     - 3.1. Môi trường và công nghệ
     - 3.2. Kết quả cài đặt các chức năng
     - 3.3. Kiểm thử
-    - 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.3
+    - 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.2
     - 3.5. Thời gian tải trang
 - CHƯƠNG 4. KẾT LUẬN
     - 4.1 Những kết quả đã thực hiện
@@ -64,11 +64,11 @@ Hai gợi ý AI chỉ đưa ra đề xuất, không tự ghi tồn: G1 gợi ý 
 
 ## Phương pháp thực hiện
 
-Nhóm khảo sát người dùng theo từng vai (mục 2.2), phân loại yêu cầu theo MoSCoW (mục 2.3), rồi làm theo Scrum trong 7 sprint, 8 tuần (mục 1.3). Hệ thống dùng ASP.NET Core MVC trên .NET 10, Entity Framework Core và PostgreSQL. Mỗi quy tắc nghiệp vụ ở Bảng 1.2 có test tự động; test tích hợp chạy trên PostgreSQL thật và chạy lại trên GitHub Actions mỗi lần đẩy mã.
+Nhóm khảo sát người dùng theo từng vai (mục 2.2), phân loại yêu cầu theo MoSCoW (mục 2.3), rồi làm theo Scrum trong 7 sprint, 8 tuần (mục 1.3). Hệ thống dùng ASP.NET Core MVC trên .NET 10, Entity Framework Core và PostgreSQL. Mỗi quy tắc nghiệp vụ ở mục 1.2.3 có test tự động; test tích hợp chạy trên PostgreSQL thật và chạy lại trên GitHub Actions mỗi lần đẩy mã.
 
 ## Bố cục báo cáo
 
-Ngoài phần mở đầu, kết luận, tài liệu tham khảo và phụ lục, báo cáo gồm bốn chương. Chương 1 giới thiệu bài toán: hiện trạng, các vai người dùng, bài toán đề xuất, hai gợi ý AI, phạm vi, tiêu chí đánh giá và kế hoạch thực hiện. Chương 2 trình bày chức năng từng phân hệ, kết quả khảo sát người dùng, phân loại yêu cầu và thiết kế hệ thống. Chương 3 trình bày kết quả cài đặt, kiểm thử, nghiệm thu theo Bảng 1.3 và đo thời gian tải trang. Chương 4 là kết luận và hướng phát triển.
+Ngoài phần mở đầu, kết luận, tài liệu tham khảo và phụ lục, báo cáo gồm bốn chương. Chương 1 giới thiệu bài toán: hiện trạng, các vai người dùng, bài toán đề xuất, hai gợi ý AI, phạm vi, tiêu chí đánh giá và kế hoạch thực hiện. Chương 2 trình bày chức năng từng phân hệ, kết quả khảo sát người dùng, phân loại yêu cầu và thiết kế hệ thống. Chương 3 trình bày kết quả cài đặt, kiểm thử, nghiệm thu theo Bảng 1.2 và đo thời gian tải trang. Chương 4 là kết luận và hướng phát triển.
 
 # CHƯƠNG 1. GIỚI THIỆU BÀI TOÁN
 
@@ -112,23 +112,9 @@ Trong G3, hằng số 30 là số ngày muốn đủ hàng và có thể đổi;
 
 ### 1.2.3. Nguyên tắc bắt buộc xuất phát từ thực tế vận hành
 
-Các nguyên tắc ở Bảng 1.2 không phải ràng buộc kỹ thuật tuỳ ý: mỗi nguyên tắc có mặt để bảo vệ một vai trò khỏi một lỗi cụ thể đã nêu ở mục 1.1.
+Các nguyên tắc dưới đây không phải ràng buộc kỹ thuật tuỳ ý; mỗi nguyên tắc bảo vệ một vai trò khỏi một lỗi cụ thể đã nêu ở mục 1.1.
 
-Bảng 1.2. Nguyên tắc bắt buộc và lý do
-
-| Nguyên tắc | Bảo vệ ai | Lý do thực tế |
-| --- | --- | --- |
-| Mọi thay đổi tồn chỉ đi qua một cổng duy nhất, ghi vào sổ biến động, nằm trong một transaction; không cho tồn âm; chứng từ đã hoàn tất không sửa | Quản lý kho, nhân viên bán hàng | Số tồn đúng và truy vết được; hai người lấy cùng lúc không làm tồn âm; bấm hai lần không ghi sổ hai lần |
-| Tồn ghi riêng theo từng kho, lô và vị trí; chuyển kho đi qua hai bước (kho đi xuất, kho đến nhận) nên tổng tồn của toàn hệ thống được bảo toàn | Quản lý kho | Hàng không biến mất hoặc bị tính hai lần khi chuyển giữa các kho |
-| Mỗi người dùng chỉ thấy và thao tác trên các kho được giao; quản trị viên gán kho | Quản trị viên, quản lý kho | Nhân viên kho này không sửa được số liệu của kho kia |
-| Hàng ở khu tiếp nhận, khu cách ly và hàng đang vận chuyển giữa các kho không tính vào tồn khả dụng của kho nào | Nhân viên bán hàng, thủ kho | Tránh hứa hoặc xuất nhầm hàng chưa kiểm, hàng lỗi, hàng chưa tới nơi |
-| Hàng có hạn dùng xuất theo hết hạn trước; lô đã hết hạn không xuất được | Thủ kho, quản lý kho | Tránh giao hàng quá hạn và để hàng cũ tồn đọng |
-| Mọi chênh lệch kiểm kê phải có người duyệt và sinh điều chỉnh có lý do; không sửa trực tiếp số tồn | Quản lý kho, quản trị viên | Không “xoá” sai lệch mà không biết nguyên nhân |
-| Người kiểm tra phiếu xuất khác người lấy hàng | Quản lý kho | Kiểm soát chéo ở bước dễ sai nhất |
-| Danh mục và thuộc tính cấu hình được trên giao diện; thêm ngành hàng mới không phải sửa mã nguồn | Quản trị viên | Kho tổng phải nhận được mọi loại hàng, không gắn cứng vào một ngành |
-| AI chỉ gợi ý; không tự ghi tồn, tự tạo hay tự duyệt phiếu; AI lỗi thì vẫn thao tác tay được | Thủ kho, quản lý kho | Người chịu trách nhiệm vẫn là người; công việc không đình trệ khi AI sai |
-| Mỗi vai trò chỉ có quyền của vai đó, kiểm tra ở phía máy chủ; thao tác quan trọng được ghi nhật ký | Quản trị viên | Không ai sửa được số liệu ngoài quy trình |
-| Giao diện tiếng Việt, ít bước, dùng được trên máy tính bảng, trang tải dưới 3 giây | Thủ kho, nhân viên bán hàng | Thao tác khi đứng tại kệ hoặc khi đang trả lời nơi nhận |
+Mọi thay đổi tồn chỉ đi qua một cổng duy nhất, ghi vào sổ biến động trong một transaction; không cho tồn âm, bấm hai lần không ghi hai lần, chứng từ đã hoàn tất không sửa. Tồn ghi riêng theo kho, lô và vị trí; chuyển kho đi qua hai bước nên tổng tồn toàn hệ thống được bảo toàn. Người dùng chỉ thấy và thao tác trên các kho được giao; quyền theo vai kiểm tra ở máy chủ và thao tác quan trọng được ghi nhật ký. Hàng ở khu tiếp nhận, khu cách ly, hàng đang vận chuyển và hàng đã giữ không tính vào tồn khả dụng. Hàng có hạn dùng xuất theo hết hạn trước, lô đã hết hạn không xuất được. Chênh lệch kiểm kê phải có người duyệt và sinh điều chỉnh có lý do, không sửa thẳng số tồn. Người kiểm tra phiếu xuất khác người lấy hàng. Danh mục và thuộc tính cấu hình trên giao diện, thêm ngành hàng mới không sửa mã nguồn. AI chỉ gợi ý, không tự ghi tồn hay tự duyệt phiếu. Giao diện tiếng Việt, ít bước, dùng được trên máy tính bảng, trang tải dưới 3 giây.
 
 ### 1.2.4. Phạm vi và giả định
 
@@ -136,9 +122,9 @@ Trong phạm vi: ba phân hệ nhập kho, xuất kho, kiểm tra hàng hoá; ch
 
 ### 1.2.5. Tiêu chí đánh giá theo vai trò
 
-Bài toán được xem là giải xong khi mỗi vai trò làm được việc của mình đúng như phát biểu ở mục 1.2.1. Bảng 1.3 nêu tiêu chí và cách kiểm chứng cho từng vai trò.
+Bài toán được xem là giải xong khi mỗi vai trò làm được việc của mình đúng như phát biểu ở mục 1.2.1. Bảng 1.2 nêu tiêu chí và cách kiểm chứng cho từng vai trò.
 
-Bảng 1.3. Tiêu chí đánh giá theo vai trò
+Bảng 1.2. Tiêu chí đánh giá theo vai trò
 
 | Vai trò | Hệ thống đạt khi | Cách kiểm chứng |
 | --- | --- | --- |
@@ -152,9 +138,9 @@ Kế hoạch thực hiện để giải bài toán này được trình bày ở
 
 ## 1.3. Kế hoạch thực hiện
 
-Nhóm 3 người làm theo Scrum, 7 sprint trong 8 tuần: Sprint 1 dài 2 tuần cho thiết kế, các sprint sau mỗi sprint 1 tuần và đều giao được một phần chạy được. Thứ tự làm theo mức ưu tiên ở mục 2.3 và theo luồng nghiệp vụ: hóa đơn nhập kho trước, rồi xếp hàng vào vị trí, sau đó xuất kho, chuyển kho, kiểm kê; nhập Excel và quy đổi đơn vị tính làm ở Sprint 6 và 7 vì bám vào các chứng từ đã có. Mỗi mảng chức năng do một người làm trọn cả API lẫn màn hình, người khác duyệt mã. Bảng 1.4 là phân vai và Bảng 1.5 là lộ trình sprint.
+Nhóm 3 người làm theo Scrum, 7 sprint trong 8 tuần: Sprint 1 dài 2 tuần cho thiết kế, các sprint sau mỗi sprint 1 tuần và đều giao được một phần chạy được. Thứ tự làm theo mức ưu tiên ở mục 2.3 và theo luồng nghiệp vụ: hóa đơn nhập kho trước, rồi xếp hàng vào vị trí, sau đó xuất kho, chuyển kho, kiểm kê; nhập Excel và quy đổi đơn vị tính làm ở Sprint 6 và 7 vì bám vào các chứng từ đã có. Mỗi mảng chức năng do một người làm trọn cả API lẫn màn hình, người khác duyệt mã. Bảng 1.3 là phân vai và Bảng 1.4 là lộ trình sprint.
 
-Bảng 1.4. Phân vai nhóm
+Bảng 1.3. Phân vai nhóm
 
 | Thành viên | Vai trò | Phụ trách chính |
 | --- | --- | --- |
@@ -162,7 +148,7 @@ Bảng 1.4. Phân vai nhóm
 | TV2 – Nguyễn Văn Duy | Backend nghiệp vụ, CSDL | ERD và CSDL, duyệt thay đổi bảng dùng chung; tự làm trọn (API và màn hình) các mảng hóa đơn nhập, sức chứa và ô phù hợp, danh mục kho, gợi ý lấy hàng (G1), kiểm kê, đề xuất nhập bổ sung (G3), chuyển vị trí trong kho, nền quy đổi đơn vị tính (bảng, dịch vụ), quy đổi ở hóa đơn nhập và kiểm kê, dữ liệu thử và tệp Excel mẫu |
 | TV3 – Phạm Thế Cường | Backend lõi, tích hợp | Kiến trúc, khung dự án, phân quyền, cổng ghi tồn, interface giữa các mảng; tự làm trọn (API và màn hình) các mảng đăng nhập và tài khoản, xếp hàng, xuất kho, chuyển kho, cảnh báo và báo cáo tồn, nhập tồn đầu kỳ từ Excel, quy đổi đơn vị ở xuất kho, chuyển kho và báo cáo tồn; duyệt mã backend |
 
-Bảng 1.5. Lộ trình sprint
+Bảng 1.4. Lộ trình sprint
 
 | Sprint | Tuần | Mục tiêu sprint | Yêu cầu (mục 2.3) | Kết quả demo |
 | --- | --- | --- | --- | --- |
@@ -212,7 +198,7 @@ Trước khi thiết kế, nhóm lập phiếu khảo sát riêng cho từng vai
 
 Từ các chức năng ở mục 2.1 và kết quả khảo sát ở mục 2.2, yêu cầu được chia thành yêu cầu chức năng (hệ thống phải làm gì) và yêu cầu phi chức năng (hệ thống phải làm tốt đến mức nào). Yêu cầu chức năng viết theo dạng câu chuyện người dùng của product backlog: “Là [vai trò], tôi cần [chức năng], để [lợi ích]”. Yêu cầu phi chức năng xếp theo nhóm đặc tính chất lượng của ISO/IEC 25010, kèm tiêu chí đo được.
 
-Mức ưu tiên theo MoSCoW: Must là thiếu thì vai trò không làm được việc chính hoặc vi phạm nguyên tắc ở Bảng 1.2; Should là quan trọng nhưng tạm có cách làm thay; Could là có thì tốt; Won’t là không làm trong giai đoạn này. Theo Bảng 1.3, nhóm hoàn thành các mục Must và Should trong 8 tuần; Could làm khi còn thời gian.
+Mức ưu tiên theo MoSCoW: Must là thiếu thì vai trò không làm được việc chính hoặc vi phạm nguyên tắc ở mục 1.2.3; Should là quan trọng nhưng tạm có cách làm thay; Could là có thì tốt; Won’t là không làm trong giai đoạn này. Theo Bảng 1.2, nhóm hoàn thành các mục Must và Should trong 8 tuần; Could làm khi còn thời gian.
 
 Bảng 2.2. Yêu cầu chức năng và mức ưu tiên MoSCoW
 
@@ -334,7 +320,7 @@ Hình 2.9 là ERD cho hai phần làm đầu tiên, gồm 13 bảng; nền xanh 
 
 Hình 2.9. ERD cho hóa đơn nhập kho và xếp hàng vào vị trí
 
-Thiết kế đạt dạng chuẩn 3: ChiTietPhieuNhap không lưu mã biến thể vì đã suy ra được từ lô; ThanhTien là cột tính, TongTien tính khi truy vấn nên không thể lệch với các dòng. Riêng TonKho là bảng tổng hợp có chủ đích để tra tồn nhanh, được cập nhật trong cùng transaction với SoBienDong và kiểm chứng bằng tiêu chí tổng biến động bằng tồn ở Bảng 1.3. Một đơn mua có thể nhận nhiều đợt nên có nhiều hóa đơn nhập; hóa đơn nhập khác không cần đơn mua. Đơn vị quy đổi chỉ là hệ số nhân ở tầng dòng chứng từ: TonKho và SoBienDong vẫn tính theo đơn vị tính chính nên cổng ghi tồn không đổi; dòng chứng từ lưu thêm TenDonVi và HeSo tại thời điểm lập vì đó là dữ liệu lịch sử, đổi hệ số về sau không được làm đổi chứng từ cũ. Bảng 2.6 là kiểu dữ liệu và ràng buộc chính (kiểu của PostgreSQL).
+Thiết kế đạt dạng chuẩn 3: ChiTietPhieuNhap không lưu mã biến thể vì đã suy ra được từ lô; ThanhTien là cột tính, TongTien tính khi truy vấn nên không thể lệch với các dòng. Riêng TonKho là bảng tổng hợp có chủ đích để tra tồn nhanh, được cập nhật trong cùng transaction với SoBienDong và kiểm chứng bằng tiêu chí tổng biến động bằng tồn ở Bảng 1.2. Một đơn mua có thể nhận nhiều đợt nên có nhiều hóa đơn nhập; hóa đơn nhập khác không cần đơn mua. Đơn vị quy đổi chỉ là hệ số nhân ở tầng dòng chứng từ: TonKho và SoBienDong vẫn tính theo đơn vị tính chính nên cổng ghi tồn không đổi; dòng chứng từ lưu thêm TenDonVi và HeSo tại thời điểm lập vì đó là dữ liệu lịch sử, đổi hệ số về sau không được làm đổi chứng từ cũ. Bảng 2.6 là kiểu dữ liệu và ràng buộc chính (kiểu của PostgreSQL).
 
 Bảng 2.6. Từ điển dữ liệu chính
 
@@ -355,7 +341,7 @@ Bảng 2.6. Từ điển dữ liệu chính
 
 # CHƯƠNG 3. KẾT QUẢ THỰC NGHIỆM
 
-Chương này trình bày môi trường cài đặt, các màn hình chính của hệ thống đã làm theo thiết kế ở Chương 2, kết quả kiểm thử tự động, kết quả nghiệm thu theo tiêu chí ở Bảng 1.3 và kết quả đo thời gian tải trang. Mọi hình trong chương được chụp từ bản chạy thật trên dữ liệu thử của nhóm.
+Chương này trình bày môi trường cài đặt, các màn hình chính của hệ thống đã làm theo thiết kế ở Chương 2, kết quả kiểm thử tự động, kết quả nghiệm thu theo tiêu chí ở Bảng 1.2 và kết quả đo thời gian tải trang. Mọi hình trong chương được chụp từ bản chạy thật trên dữ liệu thử của nhóm.
 
 ## 3.1. Môi trường và công nghệ
 
@@ -480,19 +466,19 @@ Bảng 3.2. Mức hoàn thành các yêu cầu ở mục 2.3
 
 ## 3.3. Kiểm thử
 
-Mỗi quy tắc ở Bảng 1.2 và mỗi tiêu chí ở Bảng 1.3 có ít nhất một test tự động. Bộ test gồm 239 test xUnit. Test đơn vị kiểm tra phần tính toán thuần: sức chứa ô (vừa kích thước có xoay, xếp lưới, hệ số lấp đầy, tải trọng), gợi ý G1, công thức G3 và quy đổi đơn vị.
+Mỗi quy tắc ở mục 1.2.3 và mỗi tiêu chí ở Bảng 1.2 có ít nhất một test tự động. Bộ test gồm 239 test xUnit. Test đơn vị kiểm tra phần tính toán thuần: sức chứa ô (vừa kích thước có xoay, xếp lưới, hệ số lấp đầy, tải trọng), gợi ý G1, công thức G3 và quy đổi đơn vị.
 
 Test tích hợp chạy trên PostgreSQL thật. Mỗi lớp test tạo một database riêng đã migrate trên container của Testcontainers, nhờ đó ràng buộc CHECK, trigger, khóa dòng và transaction được kiểm tra như khi chạy thật. Nhóm có viết các ca ghi đồng thời như hai người cùng trừ tồn vượt tổng, hai lần duyệt cùng lúc, hay bấm lặp với cùng khóa chống ghi lặp. Test màn hình và API dựng toàn bộ ứng dụng trong bộ nhớ, đăng nhập theo từng vai rồi kiểm tra mã HTTP 401, 403, 409, 422 và việc API không trả đơn giá cho thủ kho.
 
 Toàn bộ 239 test đạt, chạy hết khoảng 6 phút trên máy phát triển. GitHub Actions chạy lại build và toàn bộ test mỗi lần đẩy nhánh develop, main và mỗi pull request; nhánh main chỉ nhận mã đã qua CI.
 
-## 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.3
+## 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.2
 
 Bảng 3.3 tóm tắt kết quả nghiệm thu; bằng chứng chi tiết (tên từng test, kịch bản thử tay) ghi ở tệp docs/NGHIEM_THU.md trong kho mã nguồn.
 
 Bảng 3.3. Kết quả nghiệm thu theo vai trò
 
-| Vai trò | Tiêu chí ở Bảng 1.3 | Kết quả | Cách kiểm chứng |
+| Vai trò | Tiêu chí ở Bảng 1.2 | Kết quả | Cách kiểm chứng |
 | --- | --- | --- | --- |
 | Thủ kho | Nhập hàng, lấy hàng, nhận hàng chuyển đến bằng ô quét mã; G1 không gợi ý lô hết hạn, ưu tiên hết hạn trước; quét sai bị chặn | Đạt | Thử tay trên khung máy tính bảng; test luồng phiếu nhập, xếp hàng, lệnh xuất, điều chuyển và test G1 |
 | Quản lý kho | Tổng biến động bằng tồn từng kho; chuyển kho không mất hàng; không giữ trùng; mọi chênh lệch có người duyệt; 10 thùng xuất 5 chai còn 235 chai; G3 không bỏ sót | Đạt | Test cổng ghi tồn, duyệt song song, điều chuyển nhận thiếu, quy đổi đơn vị; đối chiếu G3 với tính tay |
@@ -522,7 +508,7 @@ Mã nguồn của đồ án để công khai tại github.com/duyxl56785/Project
 
 ## 4.1 Những kết quả đã thực hiện
 
-Nhóm đã xây dựng xong website quản lý kho tổng cho nhiều kho của một doanh nghiệp, làm đủ các yêu cầu Must và Should ở mục 2.3 và đạt các tiêu chí nghiệm thu ở Bảng 1.3 (mục 3.4).
+Nhóm đã xây dựng xong website quản lý kho tổng cho nhiều kho của một doanh nghiệp, làm đủ các yêu cầu Must và Should ở mục 2.3 và đạt các tiêu chí nghiệm thu ở Bảng 1.2 (mục 3.4).
 
 Về nghiệp vụ, hệ thống có đơn mua, hóa đơn nhập qua khu tiếp nhận, xếp hàng vào ô có kiểm tra kích thước, thể tích và tải trọng, đơn đặt hàng có giữ hàng, lệnh xuất có quét mã và kiểm tra chéo bởi người khác người lấy, chuyển kho hai bước có theo dõi hàng đang vận chuyển, chuyển vị trí trong kho và kiểm kê theo vị trí có duyệt từng chênh lệch.
 
