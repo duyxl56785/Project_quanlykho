@@ -50,8 +50,8 @@ Hà Nội, tháng 12 - 2026
     - 3.4. Nghiệm thu theo tiêu chí ở Bảng 1.6
     - 3.5. Thời gian tải trang
 - CHƯƠNG 4. KẾT LUẬN
-    - 4.1 Những kết quả đã thực hiện
-    - 4.2 Hướng phát triển tiếp theo
+    - 4.1. Những kết quả đã thực hiện
+    - 4.2. Hướng phát triển tiếp theo
 - TÀI LIỆU THAM KHẢO
 - PHỤ LỤC
 
@@ -266,7 +266,7 @@ Bảng 1.7. Phân vai nhóm
 
 | Thành viên | Vai trò | Phụ trách chính |
 | --- | --- | --- |
-| TV1 – Lê Đức Anh (GitHub: leducanh352006) | Trưởng nhóm, BA, Scrum Master, UI/UX | Backlog, tiêu chí chấp nhận, điều phối Scrum; design system, bộ thành phần giao diện dùng chung và duyệt giao diện của cả nhóm (Bảng 1.12); tự làm trọn (API và màn hình) các mảng danh mục, đơn mua, quản lý vị trí, đặt hàng và giữ hàng, duyệt điều chỉnh tồn, nhật ký, bàn làm việc (nếu kịp), nhập Excel danh mục, đơn vị quy đổi ở danh mục, đơn mua và đơn đặt hàng; kiểm thử chéo, báo cáo kiểm thử |
+| TV1 – Lê Đức Anh | Trưởng nhóm, BA, Scrum Master, UI/UX | Backlog, tiêu chí chấp nhận, điều phối Scrum; design system, bộ thành phần giao diện dùng chung và duyệt giao diện của cả nhóm (Bảng 1.12); tự làm trọn (API và màn hình) các mảng danh mục, đơn mua, quản lý vị trí, đặt hàng và giữ hàng, duyệt điều chỉnh tồn, nhật ký, bàn làm việc (nếu kịp), nhập Excel danh mục, đơn vị quy đổi ở danh mục, đơn mua và đơn đặt hàng; kiểm thử chéo, báo cáo kiểm thử |
 | TV2 – Nguyễn Văn Duy | Backend nghiệp vụ, CSDL | ERD và CSDL, duyệt thay đổi bảng dùng chung; tự làm trọn (API và màn hình) các mảng hóa đơn nhập, sức chứa và ô phù hợp, danh mục kho, gợi ý lấy hàng (G1), kiểm kê, đề xuất nhập bổ sung (G3), chuyển vị trí trong kho, nền quy đổi đơn vị tính (bảng, dịch vụ), quy đổi ở hóa đơn nhập và kiểm kê, dữ liệu thử và tệp Excel mẫu |
 | TV3 – Phạm Thế Cường | Backend lõi, tích hợp | Kiến trúc, khung dự án, phân quyền, cổng ghi tồn, interface giữa các mảng; tự làm trọn (API và màn hình) các mảng đăng nhập và tài khoản, xếp hàng, xuất kho, chuyển kho, cảnh báo và báo cáo tồn, nhập tồn đầu kỳ từ Excel, quy đổi đơn vị ở xuất kho, chuyển kho và báo cáo tồn; duyệt mã backend |
 
@@ -362,7 +362,7 @@ Bảng 1.12. Quy tắc giữ giao diện thống nhất
 
 Nếu một sprint chậm hơn kế hoạch, nhóm cắt theo thứ tự sau để giữ các mục Must, gợi ý lấy hàng G1, đề xuất nhập bổ sung G3, nhập Excel danh mục và nhật ký thao tác: bỏ Bàn làm việc (FR19) trước, rồi cảnh báo tồn và hạn dùng (FR13), báo cáo tồn (FR14) và chuyển vị trí trong kho (FR16); nếu Sprint 7 vẫn chậm thì quy đổi đơn vị chỉ giữ ở hóa đơn nhập, đơn đặt hàng và lệnh xuất (kiểm kê và chuyển kho đếm theo đơn vị tính chính), cuối cùng là bỏ nhập tồn đầu kỳ từ Excel (tồn đầu kỳ nhập bằng phiếu nhập khác). Vì nhóm chỉ có ba người nên mã của người này do người khác duyệt trước khi gộp vào develop, và khi một người xong việc sớm thì nhận tiếp việc của sprint đó từ người còn nhiều việc nhất.
 
-Cách làm việc: mỗi sprint mở đầu bằng buổi lập kế hoạch (1 giờ), họp nhanh 15 phút mỗi ngày, cuối sprint có buổi demo và buổi rút kinh nghiệm. Mã nguồn đặt tại github.com/leducanh352006/QuanLyKhoThongMinh. Việc được tạo trên GitHub Projects theo mã ở Bảng 1.9 và 1.10, mỗi việc một nhánh feature, gộp vào develop sau khi một thành viên khác duyệt mã; việc phụ thuộc chỉ bắt đầu phần liên quan khi việc nó phụ thuộc đã xong, các việc không liên quan làm song song. Một việc chỉ tính là xong khi chạy đúng tiêu chí chấp nhận, có unit test, đã được duyệt mã, chạy được trên dữ liệu thử và đã cập nhật tài liệu.
+Cách làm việc: mỗi sprint mở đầu bằng buổi lập kế hoạch (1 giờ), họp nhanh 15 phút mỗi ngày, cuối sprint có buổi demo và buổi rút kinh nghiệm. Việc được tạo trên GitHub Projects theo mã ở Bảng 1.9 và 1.10, mỗi việc một nhánh feature, gộp vào develop sau khi một thành viên khác duyệt mã; việc phụ thuộc chỉ bắt đầu phần liên quan khi việc nó phụ thuộc đã xong, các việc không liên quan làm song song. Một việc chỉ tính là xong khi chạy đúng tiêu chí chấp nhận, có unit test, đã được duyệt mã, chạy được trên dữ liệu thử và đã cập nhật tài liệu.
 
 # CHƯƠNG 2. GIẢI PHÁP THỰC HIỆN
 
@@ -1175,7 +1175,7 @@ Mã nguồn của đồ án để công khai tại github.com/duyxl56785/Project
 
 # CHƯƠNG 4. KẾT LUẬN
 
-## 4.1 Những kết quả đã thực hiện
+## 4.1. Những kết quả đã thực hiện
 
 Nhóm đã xây dựng xong website quản lý kho tổng cho nhiều kho của một doanh nghiệp, làm đủ các yêu cầu Must và Should ở mục 2.15 và đạt các tiêu chí nghiệm thu ở Bảng 1.6 (mục 3.4).
 
@@ -1187,7 +1187,7 @@ Danh mục cấu hình được trên giao diện, gồm nhóm hàng, thuộc t�
 
 Đồ án vẫn còn hạn chế. Nhóm chưa làm bàn làm việc liệt kê việc cần làm (FR19), xuất Excel báo cáo tồn (NFR08) và sao lưu hằng ngày (NFR09), đều ở mức Could. Dữ liệu thử còn nhỏ (2 kho, 50 biến thể), nhóm chưa đo hiệu năng ở quy mô khoảng 1.500 mã hàng như Bảng 2.25 và chưa thử với người dùng thật tại kho. G1 chưa tính khoảng cách thật tới cửa xuất vì chưa có sơ đồ mặt bằng kho.
 
-## 4.2 Hướng phát triển tiếp theo
+## 4.2. Hướng phát triển tiếp theo
 
 Trước hết nhóm sẽ làm các phần Could chưa kịp làm: bàn làm việc liệt kê việc cần làm theo trạng thái cho thủ kho và quản lý kho (FR19, mục 2.6), xuất Excel cho báo cáo tồn và các danh sách (NFR08), sao lưu CSDL hằng ngày và khôi phục bản gần nhất (NFR09).
 
